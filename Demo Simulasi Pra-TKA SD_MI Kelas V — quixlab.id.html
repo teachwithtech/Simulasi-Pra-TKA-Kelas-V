@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Simulasi Pra-TKA SD/MI Kelas V — quixlab.id</title>
+<style>
+:root {
+  --bg-sky: #EEF6FF;
+  --bg-lav: #F5F0FF;
+  --bg-warm: #FFF8EE;
+  --surface: rgba(255, 255, 255, 0.94);
+  --surface-solid: #FFFFFF;
+  --border: #E2E8F0;
+  --border-soft: #DDD6FE;
+  --text: #1E293B;
+  --text-muted: #475569;
+  --sky-500: #0EA5E9;
+  --sky-600: #0284C7;
+  --sky-100: #E0F2FE;
+  --lav-500: #8B5CF6;
+  --lav-600: #7C3AED;
+  --lav-100: #EDE9FE;
+  --warm-500: #F59E0B;
+  --warm-600: #EA580C;
+  --warm-100: #FEF3C7;
+  --ok-500: #10B981;
+  --ok-100: #D1FAE5;
+  --err-500: #EF4444;
+  --err-100: #FEE2E2;
+  --radius: 16px;
+  --radius-sm: 11px;
+  --shadow: 0 10px 30px rgba(99, 102, 241, 0.08);
+  --q-scale: 1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: linear-gradient(135deg, var(--bg-sky) 0%, var(--bg-lav) 52%, var(--bg-warm) 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input { font-family: inherit; }
+
+/* Brand */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  user-select: none;
+}
+.brand-icon { width: 38px; height: 38px; flex-shrink: 0; filter: drop-shadow(0 3px 8px rgba(56,189,248,0.28)); }
+.brand-wordmark {
+  font-size: 1.28rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.brand-wordmark .w-quix { color: #0284C7; }
+.brand-wordmark .w-lab { color: #7C3AED; }
+.brand-wordmark .w-id { color: #EA580C; }
+.brand-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  display: block;
+}
+
+/* Header & Topbar */
+.main-header, .exam-topbar {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-soft);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.font-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-sky);
+  border: 1px solid #BAE6FD;
+  padding: 4px;
+  border-radius: 999px;
+}
+.font-btn {
+  border: none;
+  background: transparent;
+  color: var(--sky-600);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.font-btn:hover { background: rgba(255,255,255,0.8); }
+.font-btn.active {
+  background: linear-gradient(135deg, var(--sky-500), var(--lav-500));
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(14,165,233,0.28);
+}
+
+.demo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #FEF3C7, #FFEDD5);
+  color: #9A3412;
+  border: 1px solid #FDBA74;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+/* Containers */
+.page-wrap {
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 18px 40px;
+  flex: 1;
+}
+.hidden { display: none !important; }
+
+/* Hero */
+.hero-card {
+  background: linear-gradient(125deg, rgba(224,242,254,0.92) 0%, rgba(237,233,254,0.92) 55%, rgba(254,243,199,0.92) 100%);
+  border: 1px solid #DDD6FE;
+  border-radius: 22px;
+  padding: 26px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.hero-card h1 {
+  font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+.hero-card p {
+  color: var(--text-muted);
+  font-size: calc(0.96rem * var(--q-scale));
+  max-width: 650px;
+}
+.hero-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.hero-badge {
+  background: rgba(255,255,255,0.85);
+  border: 1px solid #E2E8F0;
+  color: #334155;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+/* Card */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  margin-bottom: 22px;
+}
+.section-title {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sky-500), var(--lav-500));
+  display: inline-block;
+}
+
+/* Identity Form */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+@media (max-width: 760px) { .form-grid { grid-template-columns: 1fr; } }
+.field label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 6px;
+}
+.field input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.6px solid #CBD5E1;
+  background: #F8FAFC;
+  font-size: 0.95rem;
+  color: var(--text);
+  transition: all 0.18s;
+}
+.field input:focus {
+  outline: none;
+  border-color: var(--sky-500);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(14,165,233,0.16);
+}
+.field input.input-error {
+  border-color: var(--err-500);
+  background: #FFF5F5;
+}
+.form-hint {
+  font-size: 0.82rem;
+  color: var(--err-500);
+  margin-top: 8px;
+  font-weight: 600;
+  min-height: 18px;
+}
+
+/* Subject Tabs */
+.subject-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.subject-tab {
+  flex: 1;
+  min-width: 180px;
+  border: 1.8px solid var(--border);
+  background: #FFFFFF;
+  color: var(--text-muted);
+  font-weight: 800;
+  font-size: 0.98rem;
+  padding: 13px 18px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.subject-tab:hover { border-color: var(--lav-500); color: var(--lav-600); }
+.subject-tab.active {
+  background: linear-gradient(135deg, var(--sky-500), var(--lav-500));
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.22);
+}
+
+/* Package Grid */
+.pkg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+@media (max-width: 820px) { .pkg-grid { grid-template-columns: 1fr; } }
+.pkg-card {
+  background: #FFFFFF;
+  border: 1.6px solid var(--border-soft);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  position: relative;
+  overflow: hidden;
+}
+.pkg-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #38BDF8, #A78BFA, #FB923C);
+}
+.pkg-card:hover:not(.locked) {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(56, 189, 248, 0.15);
+  border-color: #7DD3FC;
+}
+.pkg-card.locked {
+  background: #F8FAFC;
+  border-color: #E2E8F0;
+  opacity: 0.92;
+}
+.pkg-card.locked::before {
+  background: linear-gradient(90deg, #CBD5E1, #94A3B8);
+}
+.pkg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pkg-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0F172A;
+}
+.pkg-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.meta-chip {
+  background: var(--bg-sky);
+  color: #0369A1;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.meta-chip.warm {
+  background: var(--warm-100);
+  color: #B45309;
+}
+.lock-badge {
+  background: #FEF3C7;
+  color: #9A3412;
+  border: 1px solid #FDBA74;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.lock-note {
+  font-size: 0.82rem;
+  color: #64748B;
+  line-height: 1.45;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: none;
+  border-radius: 12px;
+  padding: 11px 18px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  text-decoration: none;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--sky-500), var(--lav-500));
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(14, 165, 233, 0.24);
+}
+.btn-primary:hover { filter: brightness(1.05); transform: translateY(-1px); }
+.btn-warm {
+  background: linear-gradient(135deg, #F59E0B, #FB923C);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.24);
+}
+.btn-warm:hover { filter: brightness(1.05); }
+.btn-ok {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #FFFFFF;
+}
+.btn-outline {
+  background: #FFFFFF;
+  color: #334155;
+  border: 1.6px solid #CBD5E1;
+}
+.btn-outline:hover { border-color: var(--sky-500); color: var(--sky-600); background: var(--bg-sky); }
+.btn-locked {
+  background: #E2E8F0;
+  color: #475569;
+}
+.btn-locked:hover { background: #CBD5E1; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+/* Exam Room Layout */
+.exam-topbar-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.exam-info-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pkg-pill {
+  background: var(--lav-100);
+  color: var(--lav-600);
+  font-weight: 800;
+  font-size: 0.84rem;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+.timer-box {
+  background: #FFFFFF;
+  border: 2px solid #7DD3FC;
+  color: #0369A1;
+  font-weight: 800;
+  font-size: 1rem;
+  padding: 6px 14px;
+  border-radius: 12px;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.timer-box.warn { border-color: #F59E0B; color: #B45309; background: #FFFBEB; }
+.timer-box.danger { border-color: #EF4444; color: #B91C1C; background: #FEF2F2; animation: pulse 1s infinite; }
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+
+.exam-shell {
+  max-width: 1220px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 16px 36px;
+  display: grid;
+  grid-template-columns: 1fr 310px;
+  gap: 20px;
+  flex: 1;
+  align-items: start;
+}
+@media (max-width: 960px) {
+  .exam-shell { grid-template-columns: 1fr; }
+}
+
+.q-panel {
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  font-size: calc(1rem * var(--q-scale));
+}
+.q-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1.5px solid #F1F5F9;
+}
+.q-num-badge {
+  background: linear-gradient(135deg, var(--sky-500), var(--lav-500));
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 0.92rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+.q-type-badge {
+  background: var(--warm-100);
+  color: #B45309;
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+.q-instruction {
+  font-size: 0.85em;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  font-style: italic;
+}
+
+/* Stimuli */
+.stim-box {
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  border-left: 4px solid var(--sky-500);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+.stim-title {
+  font-weight: 800;
+  color: #0F172A;
+  margin-bottom: 10px;
+  font-size: 1.04em;
+}
+.passage p { margin-bottom: 10px; text-align: justify; }
+.passage p:last-child { margin-bottom: 0; }
+.poem {
+  background: linear-gradient(135deg, #F5F3FF, #EFF6FF);
+  border-left-color: var(--lav-500);
+}
+.poem-stanza { margin-bottom: 12px; padding-left: 10px; line-height: 1.75; }
+.poem-stanza:last-child { margin-bottom: 0; }
+.proc-list { padding-left: 20px; }
+.proc-list li { margin-bottom: 6px; }
+
+/* Comic */
+.comic-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+@media (max-width: 680px) { .comic-grid { grid-template-columns: 1fr; } }
+.comic-panel {
+  border: 1.5px solid #CBD5E1;
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.comic-num { font-size: 0.75rem; font-weight: 800; color: #475569; text-transform: uppercase; }
+.comic-art { text-align: center; }
+.comic-bubble {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  padding: 6px 9px;
+  font-size: 0.84em;
+  line-height: 1.4;
+}
+.comic-cap { font-size: 0.78em; color: #475569; font-style: italic; margin-top: auto; }
+
+/* Infographic */
+.info-card {
+  background: linear-gradient(145deg, #EFF6FF, #F5F3FF, #FFFBEB);
+  border: 1.6px solid #C4B5FD;
+  border-left: 4px solid var(--lav-500);
+}
+.info-head { text-align: center; margin-bottom: 12px; }
+.info-title { font-weight: 800; font-size: 1.08em; color: #1E1B4B; }
+.info-sub { font-size: 0.86em; color: #475569; }
+.info-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+@media (max-width: 560px) { .info-stats { grid-template-columns: 1fr; } }
+.info-stat {
+  background: rgba(255,255,255,0.9);
+  border: 1px solid #DDD6FE;
+  border-radius: 11px;
+  padding: 10px;
+  text-align: center;
+}
+.info-val { font-size: 1.15em; font-weight: 800; color: #0284C7; }
+.info-lbl { font-size: 0.78em; color: #475569; font-weight: 600; }
+.info-list { padding-left: 20px; margin-bottom: 10px; font-size: 0.92em; }
+.info-list li { margin-bottom: 5px; }
+.info-foot { font-size: 0.76em; color: #64748B; text-align: right; font-style: italic; }
+
+/* Tables & SVGs */
+.data-table, .pic-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #FFFFFF;
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 0.92em;
+}
+.data-table th, .data-table td, .pic-table td {
+  border: 1px solid #CBD5E1;
+  padding: 8px 12px;
+  text-align: left;
+}
+.data-table th { background: var(--sky-100); color: #0369A1; font-weight: 700; }
+.pic-lbl { font-weight: 700; width: 110px; background: #F8FAFC; }
+.pic-legend { margin-top: 8px; font-size: 0.84em; font-weight: 600; color: #475569; }
+.svg-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+.q-svg { width: 100%; height: auto; display: block; }
+
+/* Stacked Fractions (per) - NEVER slash */
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 3px;
+  line-height: 1.05;
+  font-weight: 700;
+  font-size: 0.92em;
+}
+.frac .num {
+  padding: 0 4px 2px;
+  border-bottom: 1.8px solid currentColor;
+  text-align: center;
+}
+.frac .den {
+  padding: 2px 4px 0;
+  text-align: center;
+}
+.mfrac {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  gap: 2px;
+  margin: 0 3px;
+  font-weight: 700;
+}
+.mfrac .whole { font-size: 1.04em; }
+
+/* Question & Options */
+.q-stem {
+  font-size: 1.04em;
+  font-weight: 600;
+  color: #0F172A;
+  margin-bottom: 18px;
+  line-height: 1.65;
+}
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.opt-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border: 1.8px solid #E2E8F0;
+  border-radius: 14px;
+  background: #FFFFFF;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  text-align: left;
+  width: 100%;
+  font-size: 0.98em;
+  color: var(--text);
+}
+.opt-item:hover { border-color: #7DD3FC; background: #F0F9FF; }
+.opt-item.selected {
+  border-color: var(--sky-600);
+  background: #E0F2FE;
+  box-shadow: 0 0 0 2px rgba(14,165,233,0.18);
+}
+.opt-key {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: #F1F5F9;
+  color: #334155;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.9rem;
+}
+.opt-item.selected .opt-key {
+  background: linear-gradient(135deg, var(--sky-500), var(--lav-500));
+  color: #FFFFFF;
+}
+.opt-check {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 2px solid #94A3B8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: #FFFFFF;
+  background: #FFFFFF;
+}
+.opt-item.selected .opt-check {
+  background: var(--lav-600);
+  border-color: var(--lav-600);
+}
+
+/* TF Table */
+.tf-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid #CBD5E1;
+}
+.tf-table th, .tf-table td {
+  border: 1px solid #E2E8F0;
+  padding: 12px 14px;
+}
+.tf-table th {
+  background: var(--lav-100);
+  color: #4C1D95;
+  font-size: 0.88em;
+  text-align: center;
+}
+.tf-table th:first-child { text-align: left; }
+.tf-cell { text-align: center; width: 115px; }
+.tf-btn {
+  border: 1.8px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #475569;
+  font-weight: 700;
+  font-size: 0.84rem;
+  padding: 7px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  min-width: 84px;
+  transition: all 0.15s;
+}
+.tf-btn:hover { border-color: var(--sky-500); }
+.tf-btn.active-true { background: #10B981; border-color: #059669; color: #FFFFFF; }
+.tf-btn.active-false { background: #FB923C; border-color: #EA580C; color: #FFFFFF; }
+
+/* Nav Footer */
+.q-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1.5px solid #F1F5F9;
+}
+.ragu-btn {
+  background: #FFFBEB;
+  color: #B45309;
+  border: 1.8px solid #FCD34D;
+}
+.ragu-btn.is-ragu {
+  background: #F59E0B;
+  color: #FFFFFF;
+  border-color: #D97706;
+}
+
+/* Sidebar Daftar Soal */
+.nav-sidebar {
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 76px;
+}
+.nav-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+.num-btn {
+  aspect-ratio: 1;
+  border-radius: 11px;
+  border: 1.8px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #475569;
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.num-btn.answered { background: #D1FAE5; border-color: #10B981; color: #065F46; }
+.num-btn.ragu { background: #FEF3C7; border-color: #F59E0B; color: #92400E; }
+.num-btn.active {
+  border-color: #0284C7;
+  box-shadow: 0 0 0 3px rgba(14,165,233,0.3);
+  transform: scale(1.05);
+}
+.legend-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: #475569;
+  margin-bottom: 14px;
+}
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.leg-dot { width: 13px; height: 13px; border-radius: 4px; border: 1.5px solid #CBD5E1; display: inline-block; }
+.leg-dot.l-active { border-color: #0284C7; background: #E0F2FE; }
+.leg-dot.l-ans { border-color: #10B981; background: #D1FAE5; }
+.leg-dot.l-ragu { border-color: #F59E0B; background: #FEF3C7; }
+.leg-dot.l-empty { border-color: #CBD5E1; background: #F8FAFC; }
+
+.mobile-drawer-btn { display: none; }
+@media (max-width: 960px) {
+  .mobile-drawer-btn { display: inline-flex; }
+  .nav-sidebar {
+    position: fixed;
+    top: 0; right: -340px; bottom: 0;
+    width: 310px;
+    max-width: 90vw;
+    border-radius: 20px 0 0 20px;
+    z-index: 60;
+    overflow-y: auto;
+    transition: right 0.25s ease;
+  }
+  .nav-sidebar.open { right: 0; }
+}
+.drawer-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(15,23,42,0.45);
+  z-index: 55;
+}
+
+/* Result View */
+.result-hero {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 22px;
+  align-items: center;
+}
+@media (max-width: 680px) { .result-hero { grid-template-columns: 1fr; text-align: center; } }
+.score-ring {
+  width: 176px;
+  height: 176px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: conic-gradient(var(--sky-500) calc(var(--pct, 0) * 1%), #E2E8F0 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 26px rgba(14,165,233,0.2);
+}
+.score-ring-inner {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.score-num { font-size: 2.3rem; font-weight: 800; color: #0F172A; line-height: 1; }
+.score-lbl { font-size: 0.8rem; color: #64748B; font-weight: 700; margin-top: 4px; }
+.predikat-pill {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.88rem;
+  margin-top: 8px;
+}
+.id-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+  text-align: left;
+}
+@media (max-width: 520px) { .id-grid { grid-template-columns: 1fr; } }
+.id-box {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 11px;
+  padding: 9px 12px;
+}
+.id-box small { display: block; font-size: 0.75rem; color: #64748B; font-weight: 600; }
+.id-box strong { font-size: 0.94rem; color: #0F172A; }
+
+.breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+@media (max-width: 680px) { .breakdown-grid { grid-template-columns: 1fr; } }
+.bd-card {
+  background: linear-gradient(135deg, #F8FAFC, #F5F3FF);
+  border: 1px solid #DDD6FE;
+  border-radius: 14px;
+  padding: 14px;
+}
+.bd-title { font-size: 0.82rem; font-weight: 700; color: #475569; }
+.bd-val { font-size: 1.35rem; font-weight: 800; color: #0284C7; margin: 4px 0; }
+.bd-bar { height: 7px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+.bd-fill { height: 100%; background: linear-gradient(90deg, #38BDF8, #8B5CF6); border-radius: 999px; }
+
+.action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* Review Filter & Cards */
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.filter-btn {
+  border: 1.6px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #475569;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.86rem;
+}
+.filter-btn.active {
+  background: linear-gradient(135deg, var(--sky-500), var(--lav-500));
+  color: #FFFFFF;
+  border-color: transparent;
+}
+.rev-card {
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 14px;
+  font-size: calc(0.96rem * var(--q-scale));
+}
+.rev-card.rev-ok { border-left: 5px solid var(--ok-500); }
+.rev-card.rev-err { border-left: 5px solid var(--err-500); }
+.rev-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.status-pill {
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+.status-ok { background: var(--ok-100); color: #065F46; }
+.status-err { background: var(--err-100); color: #991B1B; }
+.exp-box {
+  background: #F0F9FF;
+  border: 1px solid #BAE6FD;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-top: 12px;
+  font-size: 0.92em;
+}
+.ans-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 0.9em;
+}
+@media (max-width: 600px) { .ans-compare { grid-template-columns: 1fr; } }
+.ans-pill {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+
+/* Modal & Toast */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 80;
+}
+.modal-box {
+  background: #FFFFFF;
+  border-radius: 20px;
+  max-width: 440px;
+  width: 100%;
+  padding: 24px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+  text-align: center;
+}
+.modal-box h3 { font-size: 1.2rem; font-weight: 800; color: #0F172A; margin-bottom: 8px; }
+.modal-box p { font-size: 0.93rem; color: #475569; margin-bottom: 16px; }
+.modal-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.m-stat {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 10px 6px;
+}
+.m-stat strong { display: block; font-size: 1.25rem; }
+.m-stat span { font-size: 0.74rem; color: #64748B; font-weight: 600; }
+.modal-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1E293B;
+  color: #FFFFFF;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  z-index: 90;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Footer */
+.site-footer {
+  text-align: center;
+  padding: 16px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #64748B;
+  border-top: 1px solid rgba(226, 232, 240, 0.8);
+  background: rgba(255, 255, 255, 0.65);
+}
+.site-footer strong { color: #7C3AED; }
+
+/* Print Styles */
+@media print {
+  body { background: #FFFFFF !important; }
+  .main-header, .exam-topbar, .action-bar, .filter-bar, .site-footer, .no-print { display: none !important; }
+  .page-wrap { max-width: 100%; padding: 0; }
+  .card, .rev-card { box-shadow: none; break-inside: avoid; border: 1px solid #CBD5E1; }
+}
+</style>
+</head>
+<body>
+
+<!-- MAIN HEADER (Home & Result) -->
+<header id="mainHeader" class="main-header">
+  <div class="header-inner">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" class="brand-icon" aria-hidden="true">
+  <defs>
+    <linearGradient id="qlGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="55%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#FB923C"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="36" height="36" rx="11" fill="url(#qlGrad)"/>
+  <circle cx="19" cy="19" r="9" fill="none" stroke="#FFFFFF" stroke-width="3.2"/>
+  <path d="M24.5 24.5 L30.5 30.5" stroke="#FEF08A" stroke-width="3.4" stroke-linecap="round"/>
+  <circle cx="29" cy="11" r="2.8" fill="#FEF08A"/>
+</svg>
+      <div>
+        <div class="brand-wordmark"><span class="w-quix">quix</span><span class="w-lab">lab</span><span class="w-id">.id</span></div>
+        <span class="brand-sub">Simulasi Pra-TKA SD/MI Kelas V</span>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span class="demo-pill">✨ Versi Demo</span>
+      <div class="font-controls" aria-label="Pengatur ukuran huruf">
+        <button type="button" class="font-btn" data-scale="0.9" title="Perkecil huruf">A-</button>
+        <button type="button" class="font-btn active" data-scale="1" title="Ukuran normal">A</button>
+        <button type="button" class="font-btn" data-scale="1.15" title="Perbesar huruf">A+</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- EXAM TOPBAR -->
+<header id="examTopbar" class="exam-topbar hidden">
+  <div class="exam-topbar-inner">
+    <div class="exam-info-group">
+      <div class="brand">
+        <svg viewBox="0 0 40 40" class="brand-icon" aria-hidden="true">
+  <defs>
+    <linearGradient id="qlGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="55%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#FB923C"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="36" height="36" rx="11" fill="url(#qlGrad)"/>
+  <circle cx="19" cy="19" r="9" fill="none" stroke="#FFFFFF" stroke-width="3.2"/>
+  <path d="M24.5 24.5 L30.5 30.5" stroke="#FEF08A" stroke-width="3.4" stroke-linecap="round"/>
+  <circle cx="29" cy="11" r="2.8" fill="#FEF08A"/>
+</svg>
+        <div>
+          <div class="brand-wordmark" style="font-size:1.1rem"><span class="w-quix">quix</span><span class="w-lab">lab</span><span class="w-id">.id</span></div>
+        </div>
+      </div>
+      <span id="examPkgBadge" class="pkg-pill">Matematika • Paket 1</span>
+      <span id="examStudentBadge" style="font-size:0.84rem;font-weight:700;color:#475569"></span>
+    </div>
+    <div class="exam-info-group">
+      <div class="font-controls" aria-label="Pengatur ukuran huruf">
+        <button type="button" class="font-btn" data-scale="0.9">A-</button>
+        <button type="button" class="font-btn active" data-scale="1">A</button>
+        <button type="button" class="font-btn" data-scale="1.15">A+</button>
+      </div>
+      <div id="timerBox" class="timer-box">⏱ <span id="timerText">75:00</span></div>
+      <button type="button" id="openDrawerBtn" class="btn btn-outline mobile-drawer-btn" style="padding:7px 12px;font-size:0.84rem">☰ Daftar Soal</button>
+    </div>
+  </div>
+</header>
+
+<!-- VIEW 1: HOME / LOBBY -->
+<main id="viewHome" class="page-wrap">
+  <section class="hero-card">
+    <div>
+      <h1>Demo Simulasi Pra-TKA SD/MI Kelas V</h1>
+      <p>Coba pengalaman ruang ujian CBT quixlab.id pada paket demo aktif (5 soal, 15 menit). Seluruh 6 paket lengkap (180 soal) tersedia pada versi penuh quixlab.id.</p>
+      <div class="hero-badges">
+        <span class="hero-badge">Pilihan Ganda</span>
+        <span class="hero-badge">Pilihan Ganda Kompleks</span>
+        <span class="hero-badge">Benar/Salah &amp; Sesuai/Tidak Sesuai</span>
+        <span class="hero-badge">Pembahasan &amp; Unduh Soal</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-title"><span class="section-dot"></span> Identitas Murid</div>
+    <div class="form-grid">
+      <div class="field">
+        <label for="inpNama">Nama Lengkap</label>
+        <input type="text" id="inpNama" placeholder="Contoh: Nadia Putri Pratama" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="inpNisn">NISN</label>
+        <input type="text" id="inpNisn" placeholder="Contoh: 0154829103" inputmode="numeric" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="inpSekolah">Asal Sekolah (SD/MI)</label>
+        <input type="text" id="inpSekolah" placeholder="Contoh: SDN 01 Harapan Bangsa" autocomplete="off">
+      </div>
+    </div>
+    <div id="formError" class="form-hint"></div>
+  </section>
+
+  <section class="card">
+    <div class="section-title"><span class="section-dot"></span> Pilih Mata Pelajaran &amp; Paket Soal</div>
+    <div class="subject-tabs" role="tablist">
+      <button type="button" class="subject-tab active" data-subject="Bahasa Indonesia" role="tab">Bahasa Indonesia</button>
+      <button type="button" class="subject-tab" data-subject="Matematika" role="tab">Matematika</button>
+    </div>
+    <div id="pkgGrid" class="pkg-grid"></div>
+  </section>
+</main>
+
+<!-- VIEW 2: EXAM ROOM -->
+<main id="viewExam" class="exam-shell hidden">
+  <section class="q-panel">
+    <div class="q-header">
+      <span id="qNumBadge" class="q-num-badge">Soal 1 dari 30</span>
+      <span id="qTypeBadge" class="q-type-badge">Pilihan Ganda</span>
+    </div>
+    <div id="qInstruction" class="q-instruction"></div>
+    <div id="qStimulus"></div>
+    <div id="qStem" class="q-stem"></div>
+    <div id="qOptions"></div>
+    <div class="q-nav-bar">
+      <button type="button" id="btnPrev" class="btn btn-outline">← Sebelumnya</button>
+      <button type="button" id="btnRagu" class="btn ragu-btn">⚑ Ragu-ragu</button>
+      <button type="button" id="btnNext" class="btn btn-primary">Selanjutnya →</button>
+    </div>
+  </section>
+
+  <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="navSidebar" class="nav-sidebar">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+      <strong style="font-size:0.98rem;color:#0F172A">Daftar Soal</strong>
+      <button type="button" id="closeDrawerBtn" class="btn btn-outline mobile-drawer-btn" style="padding:4px 10px;font-size:0.8rem">✕</button>
+    </div>
+    <div id="navProgress" style="font-size:0.82rem;color:#64748B;font-weight:600">0 dari 30 terjawab</div>
+    <div id="navGrid" class="nav-grid"></div>
+    <div class="legend-grid">
+      <div class="legend-item"><span class="leg-dot l-active"></span> Aktif</div>
+      <div class="legend-item"><span class="leg-dot l-ans"></span> Terjawab</div>
+      <div class="legend-item"><span class="leg-dot l-ragu"></span> Ragu-ragu</div>
+      <div class="legend-item"><span class="leg-dot l-empty"></span> Belum</div>
+    </div>
+    <button type="button" id="btnFinishSide" class="btn btn-warm" style="width:100%">✓ Selesai &amp; Kumpulkan</button>
+  </aside>
+</main>
+
+<!-- VIEW 3: RESULT & REVIEW -->
+<main id="viewResult" class="page-wrap hidden">
+  <section class="card">
+    <div class="section-title"><span class="section-dot"></span> Hasil Simulasi Pra-TKA</div>
+    <div class="result-hero">
+      <div>
+        <div id="scoreRing" class="score-ring" style="--pct:0">
+          <div class="score-ring-inner">
+            <div id="resNilai" class="score-num">0</div>
+            <div class="score-lbl">Nilai Akhir</div>
+          </div>
+        </div>
+        <div style="text-align:center">
+          <span id="resPredikat" class="predikat-pill">Sangat Baik</span>
+        </div>
+      </div>
+      <div>
+        <div class="id-grid">
+          <div class="id-box"><small>Nama Lengkap</small><strong id="resNama">-</strong></div>
+          <div class="id-box"><small>NISN</small><strong id="resNisn">-</strong></div>
+          <div class="id-box"><small>Asal Sekolah</small><strong id="resSekolah">-</strong></div>
+          <div class="id-box"><small>Paket Ujian</small><strong id="resPaket">-</strong></div>
+          <div class="id-box"><small>Skor Benar</small><strong id="resSkor">0 / 30</strong></div>
+          <div class="id-box"><small>Waktu Pengerjaan</small><strong id="resDurasi">0 menit</strong></div>
+        </div>
+        <div id="breakdownGrid" class="breakdown-grid"></div>
+      </div>
+    </div>
+
+    <div class="action-bar no-print">
+      <button type="button" id="btnDlFull" class="btn btn-primary">⬇ Download Soal &amp; Pembahasan</button>
+      <button type="button" id="btnDlOnly" class="btn btn-outline">⬇ Download Naskah Soal Saja</button>
+      <button type="button" id="btnPrint" class="btn btn-warm">🖨 Cetak / Simpan PDF</button>
+      <button type="button" id="btnRetry" class="btn btn-outline">↻ Ulangi Paket</button>
+      <button type="button" id="btnBackHome" class="btn btn-outline">⌂ Beranda</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-title"><span class="section-dot"></span> Pembahasan Lengkap</div>
+    <div class="filter-bar no-print">
+      <button type="button" class="filter-btn active" data-filter="all">Semua</button>
+      <button type="button" class="filter-btn" data-filter="correct">Benar</button>
+      <button type="button" class="filter-btn" data-filter="wrong">Salah</button>
+    </div>
+    <div id="reviewList"></div>
+  </section>
+</main>
+
+<!-- CONFIRM SUBMIT MODAL -->
+<div id="submitModal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <h3>Kumpulkan Jawaban Sekarang?</h3>
+    <p>Pastikan semua soal telah diperiksa sebelum mengakhiri simulasi.</p>
+    <div class="modal-stats">
+      <div class="m-stat"><strong id="mAns" style="color:#059669">0</strong><span>Terjawab</span></div>
+      <div class="m-stat"><strong id="mRagu" style="color:#D97706">0</strong><span>Ragu-ragu</span></div>
+      <div class="m-stat"><strong id="mEmpty" style="color:#64748B">0</strong><span>Belum</span></div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" id="btnCancelSubmit" class="btn btn-outline">Periksa Kembali</button>
+      <button type="button" id="btnConfirmSubmit" class="btn btn-ok">Ya, Kumpulkan</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOCKED PACKAGE MODAL (DEMO) -->
+<div id="lockModal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <h3>Paket Khusus Versi Penuh</h3>
+    <p>Paket ini terkunci pada versi demo. Dapatkan akses penuh seluruh <strong>6 paket (180 soal lengkap + pembahasan + unduh naskah)</strong> melalui <strong>quixlab.id</strong>.</p>
+    <div class="modal-actions">
+      <button type="button" id="btnCloseLock" class="btn btn-primary">Mengerti</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<footer class="site-footer">
+  &copy; 2026 <strong>quixlab.id</strong> &bull; Simulasi Pra-TKA SD/MI Kelas V
+</footer>
+
+<script>
+const APP_CONFIG = {"mode": "demo", "defaultSubject": "Matematika"};
+const PACKAGES = [{"id": "bindo-1", "subject": "Bahasa Indonesia", "name": "Paket 1", "questionCount": 30, "duration": 75, "locked": true, "questions": []}, {"id": "bindo-2", "subject": "Bahasa Indonesia", "name": "Paket 2", "questionCount": 30, "duration": 75, "locked": true, "questions": []}, {"id": "bindo-3", "subject": "Bahasa Indonesia", "name": "Paket 3", "questionCount": 30, "duration": 75, "locked": true, "questions": []}, {"id": "mat-1", "subject": "Matematika", "name": "Paket 1", "questionCount": 5, "duration": 15, "locked": false, "questions": [{"id": 1, "type": "pg", "stimulus": "", "question": "Toko Roti Melati memproduksi 1.450 roti pada pagi hari dan 1.275 roti pada siang hari. Sebanyak 2.380 roti terjual hingga sore hari. Sisa roti dikemas dalam kotak berisi 15 roti setiap kotaknya. Berapa banyak kotak yang terisi penuh?", "options": ["21 kotak", "23 kotak", "25 kotak", "27 kotak"], "answer": 1, "explanation": "Total roti = 1.450 + 1.275 = 2.725. Sisa roti = 2.725 − 2.380 = 345 roti. Banyak kotak = 345 ÷ 15 = 23 kotak."}, {"id": 2, "type": "pg", "stimulus": "<div class=\"svg-row\"><svg viewBox=\"0 0 160 160\" class=\"q-svg\" style=\"max-width:170px\"><path d=\"M80,75 L80.0,17.0 A58,58 0 0,1 121.0,34.0 Z\" fill=\"#38BDF8\" stroke=\"#334155\" stroke-width=\"1.8\"/><path d=\"M80,75 L121.0,34.0 A58,58 0 0,1 138.0,75.0 Z\" fill=\"#38BDF8\" stroke=\"#334155\" stroke-width=\"1.8\"/><path d=\"M80,75 L138.0,75.0 A58,58 0 0,1 121.0,116.0 Z\" fill=\"#38BDF8\" stroke=\"#334155\" stroke-width=\"1.8\"/><path d=\"M80,75 L121.0,116.0 A58,58 0 0,1 80.0,133.0 Z\" fill=\"#F8FAFC\" stroke=\"#334155\" stroke-width=\"1.8\"/><path d=\"M80,75 L80.0,133.0 A58,58 0 0,1 39.0,116.0 Z\" fill=\"#F8FAFC\" stroke=\"#334155\" stroke-width=\"1.8\"/><path d=\"M80,75 L39.0,116.0 A58,58 0 0,1 22.0,75.0 Z\" fill=\"#F8FAFC\" stroke=\"#334155\" stroke-width=\"1.8\"/><path d=\"M80,75 L22.0,75.0 A58,58 0 0,1 39.0,34.0 Z\" fill=\"#F8FAFC\" stroke=\"#334155\" stroke-width=\"1.8\"/><path d=\"M80,75 L39.0,34.0 A58,58 0 0,1 80.0,17.0 Z\" fill=\"#F8FAFC\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"80\" y=\"152\" text-anchor=\"middle\" font-size=\"12\" fill=\"#475569\" font-weight=\"600\">Pai A</text></svg><svg viewBox=\"0 0 160 158\" class=\"q-svg\" style=\"max-width:170px\"><polygon points=\"80,74 80.0,16.0 130.2,45.0\" fill=\"#FB923C\" stroke=\"#334155\" stroke-width=\"1.8\"/><polygon points=\"80,74 130.2,45.0 130.2,103.0\" fill=\"#FB923C\" stroke=\"#334155\" stroke-width=\"1.8\"/><polygon points=\"80,74 130.2,103.0 80.0,132.0\" fill=\"#FB923C\" stroke=\"#334155\" stroke-width=\"1.8\"/><polygon points=\"80,74 80.0,132.0 29.8,103.0\" fill=\"#FB923C\" stroke=\"#334155\" stroke-width=\"1.8\"/><polygon points=\"80,74 29.8,103.0 29.8,45.0\" fill=\"#FFFBEB\" stroke=\"#334155\" stroke-width=\"1.8\"/><polygon points=\"80,74 29.8,45.0 80.0,16.0\" fill=\"#FFFBEB\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"80\" y=\"150\" text-anchor=\"middle\" font-size=\"12\" fill=\"#475569\" font-weight=\"600\">Segi Enam B</text></svg></div>", "question": "Perhatikan bagian yang diarsir pada kedua gambar di atas! Jumlah pecahan yang ditunjukkan oleh Pai A dan Segi Enam B dalam bentuk paling sederhana adalah ....", "options": ["<span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">14</span></span>", "<span class=\"mfrac\"><span class=\"whole\">1</span><span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">24</span></span></span>", "<span class=\"frac\"><span class=\"num\">19</span><span class=\"den\">24</span></span>", "<span class=\"mfrac\"><span class=\"whole\">1</span><span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">24</span></span></span>"], "answer": 1, "explanation": "Pai A = <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">8</span></span> dan Segi Enam B = <span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">6</span></span> = <span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span>. Jumlahnya = <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">8</span></span> + <span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span> = <span class=\"frac\"><span class=\"num\">9</span><span class=\"den\">24</span></span> + <span class=\"frac\"><span class=\"num\">16</span><span class=\"den\">24</span></span> = <span class=\"frac\"><span class=\"num\">25</span><span class=\"den\">24</span></span> = <span class=\"mfrac\"><span class=\"whole\">1</span><span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">24</span></span></span>."}, {"id": 3, "type": "mcma", "stimulus": "", "question": "Manakah hasil operasi hitung pecahan berikut yang nilainya <strong>lebih besar dari 1</strong>? (Pilih lebih dari satu jawaban benar)", "options": ["<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span> + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>", "<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">5</span></span> + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">4</span></span>", "<span class=\"mfrac\"><span class=\"whole\">1</span><span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span></span> − <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>", "<span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">8</span></span> + <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">8</span></span>"], "answer": [0, 2, 3], "explanation": "<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span>+<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> = <span class=\"mfrac\"><span class=\"whole\">1</span><span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">6</span></span></span> (>1); <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">5</span></span>+<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">4</span></span> = <span class=\"frac\"><span class=\"num\">17</span><span class=\"den\">20</span></span> (<1); <span class=\"mfrac\"><span class=\"whole\">1</span><span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span></span>−<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> = <span class=\"mfrac\"><span class=\"whole\">1</span><span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">4</span></span></span> (>1); <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">8</span></span>+<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">8</span></span> = <span class=\"mfrac\"><span class=\"whole\">1</span><span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">4</span></span></span> (>1)."}, {"id": 4, "type": "pg", "stimulus": "<div class=\"svg-row\"><svg viewBox=\"0 0 250 155\" class=\"q-svg\" style=\"max-width:250px\">\n      <polygon points=\"45,25 125,25 125,75 205,75 205,125 45,125\" fill=\"#E0E7FF\" stroke=\"#4F46E5\" stroke-width=\"2.2\"/>\n      <line x1=\"125\" y1=\"75\" x2=\"125\" y2=\"125\" stroke=\"#6366F1\" stroke-width=\"1.4\" stroke-dasharray=\"4,3\"/>\n      <text x=\"85\" y=\"18\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0F172A\">8 m</text>\n      <text x=\"38\" y=\"78\" text-anchor=\"end\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0F172A\">10 m</text>\n      <text x=\"165\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0F172A\">8 m</text>\n      <text x=\"212\" y=\"104\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0F172A\">5 m</text>\n      <text x=\"125\" y=\"143\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0F172A\">16 m</text>\n    </svg></div>", "question": "Perhatikan denah halaman sekolah berbentuk gabungan dua persegi panjang di atas! Luas seluruh halaman tersebut adalah ....", "options": ["110 m²", "120 m²", "130 m²", "160 m²"], "answer": 1, "explanation": "Bagian kiri = 8 m × 10 m = 80 m². Bagian kanan = 8 m × 5 m = 40 m². Total luas = 80 + 40 = 120 m²."}, {"id": 5, "type": "tf", "tfLabels": ["Benar", "Salah"], "stimulus": "", "question": "Tentukan Benar atau Salah pernyataan mengenai sifat-sifat segitiga berikut!", "statements": [{"text": "Segitiga sama sisi memiliki tiga sudut yang masing-masing besarnya 60°.", "answer": true}, {"text": "Segitiga sama kaki memiliki tepat dua sisi yang sama panjang.", "answer": true}, {"text": "Segitiga sembarang memiliki dua sumbu simetri lipat.", "answer": false}], "explanation": "Segitiga sama sisi bersudut 60° semua (Benar); segitiga sama kaki punya 2 sisi sama panjang (Benar); segitiga sembarang tidak memiliki sumbu simetri (Salah)."}]}, {"id": "mat-2", "subject": "Matematika", "name": "Paket 2", "questionCount": 30, "duration": 75, "locked": true, "questions": []}, {"id": "mat-3", "subject": "Matematika", "name": "Paket 3", "questionCount": 30, "duration": 75, "locked": true, "questions": []}];
+
+const state = {
+  subject: APP_CONFIG.defaultSubject || "Bahasa Indonesia",
+  student: { nama: "", nisn: "", sekolah: "" },
+  activePkg: null,
+  currentIdx: 0,
+  answers: {},
+  ragu: {},
+  timerId: null,
+  secondsLeft: 0,
+  totalSeconds: 0,
+  reviewFilter: "all",
+  lastResult: null,
+  fontScale: 1
+};
+
+const $ = (id) => document.getElementById(id);
+
+function showToast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.remove("hidden");
+  clearTimeout(t._tid);
+  t._tid = setTimeout(() => t.classList.add("hidden"), 2800);
+}
+
+function setFontScale(scale) {
+  state.fontScale = scale;
+  document.documentElement.style.setProperty("--q-scale", String(scale));
+  document.querySelectorAll(".font-btn").forEach((b) => {
+    b.classList.toggle("active", Number(b.dataset.scale) === scale);
+  });
+  try { localStorage.setItem("ql_pra_tka_scale", String(scale)); } catch (e) {}
+}
+
+function loadSavedProfile() {
+  try {
+    const raw = localStorage.getItem("ql_pra_tka_student");
+    if (raw) {
+      const p = JSON.parse(raw);
+      if (p.nama) $("inpNama").value = p.nama;
+      if (p.nisn) $("inpNisn").value = p.nisn;
+      if (p.sekolah) $("inpSekolah").value = p.sekolah;
+    }
+    const sc = Number(localStorage.getItem("ql_pra_tka_scale"));
+    if ([0.9, 1, 1.15].includes(sc)) setFontScale(sc);
+  } catch (e) {}
+}
+
+function renderPackages() {
+  const grid = $("pkgGrid");
+  const list = PACKAGES.filter((p) => p.subject === state.subject);
+  grid.innerHTML = list.map((p) => {
+    const isLocked = Boolean(p.locked);
+    return `
+      <div class="pkg-card ${isLocked ? "locked" : ""}">
+        <div>
+          <div class="pkg-head">
+            <div class="pkg-title">${p.name}</div>
+            ${isLocked ? '<span class="lock-badge">🔒 Versi Penuh</span>' : ""}
+          </div>
+          <div class="pkg-meta" style="margin-top:12px">
+            <span class="meta-chip">📝 ${p.questionCount} Soal</span>
+            <span class="meta-chip warm">⏱ ${p.duration} Menit</span>
+          </div>
+          ${isLocked ? '<p class="lock-note" style="margin-top:10px">Tersedia lengkap pada versi penuh quixlab.id</p>' : ""}
+        </div>
+        <button type="button" class="btn ${isLocked ? "btn-locked" : "btn-primary"} start-pkg-btn" data-id="${p.id}">
+          ${isLocked ? "🔒 Terkunci (Versi Penuh)" : "Mulai Simulasi →"}
+        </button>
+      </div>
+    `;
+  }).join("");
+
+  grid.querySelectorAll(".start-pkg-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const pkg = PACKAGES.find((x) => x.id === btn.dataset.id);
+      if (!pkg) return;
+      if (pkg.locked) {
+        $("lockModal").classList.remove("hidden");
+        return;
+      }
+      startExam(pkg);
+    });
+  });
+}
+
+function validateStudent() {
+  const nama = $("inpNama").value.trim();
+  const nisn = $("inpNisn").value.trim();
+  const sekolah = $("inpSekolah").value.trim();
+  [$("inpNama"), $("inpNisn"), $("inpSekolah")].forEach((el) => el.classList.remove("input-error"));
+  if (!nama || !nisn || !sekolah) {
+    if (!nama) $("inpNama").classList.add("input-error");
+    if (!nisn) $("inpNisn").classList.add("input-error");
+    if (!sekolah) $("inpSekolah").classList.add("input-error");
+    $("formError").textContent = "Mohon lengkapi Nama Lengkap, NISN, dan Asal Sekolah sebelum memulai simulasi.";
+    showToast("Lengkapi identitas murid terlebih dahulu.");
+    $("inpNama").scrollIntoView({ behavior: "smooth", block: "center" });
+    return false;
+  }
+  $("formError").textContent = "";
+  state.student = { nama, nisn, sekolah };
+  try { localStorage.setItem("ql_pra_tka_student", JSON.stringify(state.student)); } catch (e) {}
+  return true;
+}
+
+function switchView(viewName) {
+  $("viewHome").classList.toggle("hidden", viewName !== "home");
+  $("viewExam").classList.toggle("hidden", viewName !== "exam");
+  $("viewResult").classList.toggle("hidden", viewName !== "result");
+  $("mainHeader").classList.toggle("hidden", viewName === "exam");
+  $("examTopbar").classList.toggle("hidden", viewName !== "exam");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function startExam(pkg) {
+  if (!validateStudent()) return;
+  state.activePkg = pkg;
+  state.currentIdx = 0;
+  state.answers = {};
+  state.ragu = {};
+  state.totalSeconds = pkg.duration * 60;
+  state.secondsLeft = state.totalSeconds;
+
+  $("examPkgBadge").textContent = `${pkg.subject} • ${pkg.name}`;
+  $("examStudentBadge").textContent = state.student.nama;
+  switchView("exam");
+  renderQuestion();
+  renderNavGrid();
+  startTimer();
+}
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function startTimer() {
+  clearInterval(state.timerId);
+  updateTimerUI();
+  state.timerId = setInterval(() => {
+    state.secondsLeft -= 1;
+    updateTimerUI();
+    if (state.secondsLeft <= 0) {
+      clearInterval(state.timerId);
+      showToast("Waktu habis! Jawaban dikumpulkan otomatis.");
+      finishExam();
+    }
+  }, 1000);
+}
+
+function updateTimerUI() {
+  $("timerText").textContent = formatTime(Math.max(0, state.secondsLeft));
+  const box = $("timerBox");
+  box.classList.remove("warn", "danger");
+  if (state.secondsLeft <= 180) box.classList.add("danger");
+  else if (state.secondsLeft <= 600) box.classList.add("warn");
+}
+
+function isAnswered(q) {
+  const ans = state.answers[q.id];
+  if (q.type === "pg") return typeof ans === "number";
+  if (q.type === "mcma") return Array.isArray(ans) && ans.length > 0;
+  if (q.type === "tf") {
+    if (!ans || typeof ans !== "object") return false;
+    return q.statements.every((_, i) => typeof ans[i] === "boolean");
+  }
+  return false;
+}
+
+function getTypeLabel(q) {
+  if (q.type === "pg") return "Pilihan Ganda";
+  if (q.type === "mcma") return "Pilihan Ganda Kompleks";
+  const lbls = q.tfLabels || ["Benar", "Salah"];
+  return `PGK Kategori (${lbls[0]} / ${lbls[1]})`;
+}
+
+function getInstruction(q) {
+  if (q.type === "pg") return "Pilih satu jawaban yang paling tepat.";
+  if (q.type === "mcma") return "Pilih lebih dari satu jawaban yang benar (dapat memilih lebih dari 1 opsi).";
+  const lbls = q.tfLabels || ["Benar", "Salah"];
+  return `Tentukan ${lbls[0]} atau ${lbls[1]} untuk setiap pernyataan pada tabel berikut.`;
+}
+
+function renderQuestion() {
+  const pkg = state.activePkg;
+  const q = pkg.questions[state.currentIdx];
+  const total = pkg.questions.length;
+
+  $("qNumBadge").textContent = `Soal ${state.currentIdx + 1} dari ${total}`;
+  $("qTypeBadge").textContent = getTypeLabel(q);
+  $("qInstruction").textContent = getInstruction(q);
+  $("qStimulus").innerHTML = q.stimulus || "";
+  $("qStem").innerHTML = q.question;
+
+  const optBox = $("qOptions");
+  const curAns = state.answers[q.id];
+  const letters = ["A", "B", "C", "D", "E"];
+
+  if (q.type === "pg") {
+    optBox.innerHTML = `<div class="options-list">${q.options.map((opt, idx) => `
+      <button type="button" class="opt-item ${curAns === idx ? "selected" : ""}" data-idx="${idx}">
+        <span class="opt-key">${letters[idx]}</span>
+        <span>${opt}</span>
+      </button>
+    `).join("")}</div>`;
+    optBox.querySelectorAll(".opt-item").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.answers[q.id] = Number(btn.dataset.idx);
+        renderQuestion();
+        renderNavGrid();
+      });
+    });
+  } else if (q.type === "mcma") {
+    const arr = Array.isArray(curAns) ? curAns : [];
+    optBox.innerHTML = `<div class="options-list">${q.options.map((opt, idx) => {
+      const sel = arr.includes(idx);
+      return `
+        <button type="button" class="opt-item ${sel ? "selected" : ""}" data-idx="${idx}">
+          <span class="opt-check">${sel ? "✓" : ""}</span>
+          <span>${opt}</span>
+        </button>
+      `;
+    }).join("")}</div>`;
+    optBox.querySelectorAll(".opt-item").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.idx);
+        const set = new Set(Array.isArray(state.answers[q.id]) ? state.answers[q.id] : []);
+        if (set.has(idx)) set.delete(idx); else set.add(idx);
+        state.answers[q.id] = Array.from(set).sort((a, b) => a - b);
+        renderQuestion();
+        renderNavGrid();
+      });
+    });
+  } else if (q.type === "tf") {
+    const lbls = q.tfLabels || ["Benar", "Salah"];
+    const map = (curAns && typeof curAns === "object") ? curAns : {};
+    optBox.innerHTML = `
+      <table class="tf-table">
+        <thead><tr><th>Pernyataan</th><th>${lbls[0]}</th><th>${lbls[1]}</th></tr></thead>
+        <tbody>
+          ${q.statements.map((st, sIdx) => `
+            <tr>
+              <td>${st.text}</td>
+              <td class="tf-cell">
+                <button type="button" class="tf-btn ${map[sIdx] === true ? "active-true" : ""}" data-sidx="${sIdx}" data-val="true">${lbls[0]}</button>
+              </td>
+              <td class="tf-cell">
+                <button type="button" class="tf-btn ${map[sIdx] === false ? "active-false" : ""}" data-sidx="${sIdx}" data-val="false">${lbls[1]}</button>
+              </td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    `;
+    optBox.querySelectorAll(".tf-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const sIdx = Number(btn.dataset.sidx);
+        const val = btn.dataset.val === "true";
+        if (!state.answers[q.id] || typeof state.answers[q.id] !== "object") state.answers[q.id] = {};
+        state.answers[q.id][sIdx] = val;
+        renderQuestion();
+        renderNavGrid();
+      });
+    });
+  }
+
+  $("btnPrev").disabled = state.currentIdx === 0;
+  const raguBtn = $("btnRagu");
+  raguBtn.classList.toggle("is-ragu", Boolean(state.ragu[q.id]));
+  raguBtn.textContent = state.ragu[q.id] ? "⚑ Ragu-ragu (Aktif)" : "⚑ Ragu-ragu";
+
+  const nextBtn = $("btnNext");
+  if (state.currentIdx === total - 1) {
+    nextBtn.textContent = "✓ Selesai & Kumpulkan";
+    nextBtn.className = "btn btn-ok";
+  } else {
+    nextBtn.textContent = "Selanjutnya →";
+    nextBtn.className = "btn btn-primary";
+  }
+}
+
+function renderNavGrid() {
+  const qs = state.activePkg.questions;
+  let answeredCount = 0;
+  $("navGrid").innerHTML = qs.map((q, idx) => {
+    const ans = isAnswered(q);
+    if (ans) answeredCount++;
+    const isRagu = Boolean(state.ragu[q.id]);
+    const cls = ["num-btn"];
+    if (isRagu) cls.push("ragu");
+    else if (ans) cls.push("answered");
+    if (idx === state.currentIdx) cls.push("active");
+    return `<button type="button" class="${cls.join(" ")}" data-idx="${idx}">${idx + 1}</button>`;
+  }).join("");
+  $("navProgress").textContent = `${answeredCount} dari ${qs.length} soal terjawab`;
+
+  $("navGrid").querySelectorAll(".num-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.currentIdx = Number(btn.dataset.idx);
+      renderQuestion();
+      renderNavGrid();
+      closeDrawer();
+    });
+  });
+}
+
+function openDrawer() {
+  $("navSidebar").classList.add("open");
+  $("drawerBackdrop").classList.remove("hidden");
+}
+function closeDrawer() {
+  $("navSidebar").classList.remove("open");
+  $("drawerBackdrop").classList.add("hidden");
+}
+
+function openSubmitModal() {
+  const qs = state.activePkg.questions;
+  let ans = 0, ragu = 0, empty = 0;
+  qs.forEach((q) => {
+    if (state.ragu[q.id]) ragu++;
+    if (isAnswered(q)) ans++; else empty++;
+  });
+  $("mAns").textContent = ans;
+  $("mRagu").textContent = ragu;
+  $("mEmpty").textContent = empty;
+  $("submitModal").classList.remove("hidden");
+}
+
+function isQuestionCorrect(q) {
+  const userAns = state.answers[q.id];
+  if (q.type === "pg") return userAns === q.answer;
+  if (q.type === "mcma") {
+    if (!Array.isArray(userAns)) return false;
+    const a = [...userAns].sort((x, y) => x - y);
+    const b = [...q.answer].sort((x, y) => x - y);
+    return a.length === b.length && a.every((v, i) => v === b[i]);
+  }
+  if (q.type === "tf") {
+    if (!userAns || typeof userAns !== "object") return false;
+    return q.statements.every((st, i) => userAns[i] === st.answer);
+  }
+  return false;
+}
+
+function getPredikat(score) {
+  if (score >= 85) return { label: "Sangat Baik", bg: "#D1FAE5", color: "#065F46" };
+  if (score >= 70) return { label: "Baik", bg: "#E0F2FE", color: "#0369A1" };
+  if (score >= 55) return { label: "Cukup", bg: "#FEF3C7", color: "#92400E" };
+  return { label: "Perlu Bimbingan", bg: "#FEE2E2", color: "#991B1B" };
+}
+
+function finishExam() {
+  clearInterval(state.timerId);
+  $("submitModal").classList.add("hidden");
+  closeDrawer();
+
+  const pkg = state.activePkg;
+  const qs = pkg.questions;
+  const byType = {
+    pg: { label: "Pilihan Ganda", correct: 0, total: 0 },
+    mcma: { label: "Pilihan Ganda Kompleks", correct: 0, total: 0 },
+    tf: { label: "PGK Kategori", correct: 0, total: 0 }
+  };
+
+  let totalCorrect = 0;
+  const details = qs.map((q) => {
+    const ok = isQuestionCorrect(q);
+    if (ok) totalCorrect++;
+    byType[q.type].total++;
+    if (ok) byType[q.type].correct++;
+    return { q, ok, userAns: state.answers[q.id] };
+  });
+
+  const nilai = Math.round((totalCorrect / qs.length) * 100);
+  const pred = getPredikat(nilai);
+  const elapsed = Math.max(1, Math.round((state.totalSeconds - state.secondsLeft) / 60));
+
+  state.lastResult = { pkg, totalCorrect, total: qs.length, nilai, pred, elapsed, byType, details };
+  state.reviewFilter = "all";
+
+  $("resNilai").textContent = nilai;
+  $("scoreRing").style.setProperty("--pct", String(nilai));
+  const pEl = $("resPredikat");
+  pEl.textContent = pred.label;
+  pEl.style.background = pred.bg;
+  pEl.style.color = pred.color;
+
+  $("resNama").textContent = state.student.nama;
+  $("resNisn").textContent = state.student.nisn;
+  $("resSekolah").textContent = state.student.sekolah;
+  $("resPaket").textContent = `${pkg.subject} — ${pkg.name}`;
+  $("resSkor").textContent = `${totalCorrect} / ${qs.length} Benar`;
+  $("resDurasi").textContent = `${elapsed} menit`;
+
+  $("breakdownGrid").innerHTML = Object.values(byType).map((b) => {
+    const pct = b.total ? Math.round((b.correct / b.total) * 100) : 0;
+    return `
+      <div class="bd-card">
+        <div class="bd-title">${b.label}</div>
+        <div class="bd-val">${b.correct} / ${b.total} <span style="font-size:0.82rem;color:#64748B">(${pct}%)</span></div>
+        <div class="bd-bar"><div class="bd-fill" style="width:${pct}%"></div></div>
+      </div>
+    `;
+  }).join("");
+
+  document.querySelectorAll(".filter-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.filter === "all");
+  });
+
+  renderReviewList();
+  switchView("result");
+}
+
+function formatAnswerDisplay(q, ans) {
+  const letters = ["A", "B", "C", "D", "E"];
+  if (q.type === "pg") {
+    if (typeof ans !== "number") return "<em>Tidak dijawab</em>";
+    return `<strong>${letters[ans]}.</strong> ${q.options[ans]}`;
+  }
+  if (q.type === "mcma") {
+    if (!Array.isArray(ans) || ans.length === 0) return "<em>Tidak dijawab</em>";
+    return ans.map((i) => `• ${q.options[i]}`).join("<br>");
+  }
+  if (q.type === "tf") {
+    const lbls = q.tfLabels || ["Benar", "Salah"];
+    return q.statements.map((st, i) => {
+      const v = ans && typeof ans === "object" ? ans[i] : undefined;
+      const txt = v === true ? lbls[0] : (v === false ? lbls[1] : "Belum dijawab");
+      return `Pernyataan ${i + 1}: <strong>${txt}</strong>`;
+    }).join("<br>");
+  }
+  return "-";
+}
+
+function formatKeyDisplay(q) {
+  const letters = ["A", "B", "C", "D", "E"];
+  if (q.type === "pg") return `<strong>${letters[q.answer]}.</strong> ${q.options[q.answer]}`;
+  if (q.type === "mcma") return q.answer.map((i) => `• ${q.options[i]}`).join("<br>");
+  const lbls = q.tfLabels || ["Benar", "Salah"];
+  return q.statements.map((st, i) => `Pernyataan ${i + 1}: <strong>${st.answer ? lbls[0] : lbls[1]}</strong>`).join("<br>");
+}
+
+function renderReviewList() {
+  if (!state.lastResult) return;
+  const f = state.reviewFilter;
+  const items = state.lastResult.details.filter((d) => {
+    if (f === "correct") return d.ok;
+    if (f === "wrong") return !d.ok;
+    return true;
+  });
+
+  if (items.length === 0) {
+    $("reviewList").innerHTML = `<div style="text-align:center;padding:24px;color:#64748B;font-weight:600">Tidak ada soal pada kategori filter ini.</div>`;
+    return;
+  }
+
+  $("reviewList").innerHTML = items.map(({ q, ok, userAns }) => `
+    <div class="rev-card ${ok ? "rev-ok" : "rev-err"}">
+      <div class="rev-head">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <strong style="color:#0F172A">Soal Nomor ${q.id}</strong>
+          <span class="q-type-badge">${getTypeLabel(q)}</span>
+        </div>
+        <span class="status-pill ${ok ? "status-ok" : "status-err"}">${ok ? "✓ Benar" : "✕ Salah"}</span>
+      </div>
+      ${q.stimulus || ""}
+      <div class="q-stem" style="margin-bottom:10px">${q.question}</div>
+      <div class="ans-compare">
+        <div class="ans-pill"><small style="color:#64748B;font-weight:700;display:block;margin-bottom:4px">Jawaban Kamu</small>${formatAnswerDisplay(q, userAns)}</div>
+        <div class="ans-pill" style="background:#F0FDF4;border-color:#BBF7D0"><small style="color:#065F46;font-weight:700;display:block;margin-bottom:4px">Kunci Jawaban</small>${formatKeyDisplay(q)}</div>
+      </div>
+      <div class="exp-box"><strong>Pembahasan:</strong> ${q.explanation}</div>
+    </div>
+  `).join("");
+}
+
+function buildDownloadHtml(includeAnswers) {
+  const pkg = state.activePkg;
+  const letters = ["A", "B", "C", "D"];
+  const bodyItems = pkg.questions.map((q) => {
+    let optsHtml = "";
+    if (q.type === "pg" || q.type === "mcma") {
+      optsHtml = `<ol type="A" style="margin:8px 0 8px 22px">${q.options.map((o) => `<li style="margin-bottom:4px">${o}</li>`).join("")}</ol>`;
+    } else if (q.type === "tf") {
+      const lbls = q.tfLabels || ["Benar", "Salah"];
+      optsHtml = `<table class="data-table" style="margin:8px 0"><thead><tr><th>Pernyataan</th><th style="width:90px;text-align:center">${lbls[0]}</th><th style="width:90px;text-align:center">${lbls[1]}</th></tr></thead><tbody>${q.statements.map((s) => `<tr><td>${s.text}</td><td style="text-align:center">☐</td><td style="text-align:center">☐</td></tr>`).join("")}</tbody></table>`;
+    }
+    const keyHtml = includeAnswers
+      ? `<div style="background:#F0F9FF;border:1px solid #BAE6FD;border-radius:8px;padding:10px 12px;margin-top:8px;font-size:0.92em"><strong>Kunci Jawaban:</strong><br>${formatKeyDisplay(q)}<br><br><strong>Pembahasan:</strong> ${q.explanation}</div>`
+      : "";
+    return `
+      <div style="border:1px solid #CBD5E1;border-radius:12px;padding:14px 16px;margin-bottom:14px;page-break-inside:avoid">
+        <div style="font-weight:800;margin-bottom:6px;color:#0F172A">Soal ${q.id} <span style="font-size:0.8em;color:#7C3AED;font-weight:700">(${getTypeLabel(q)})</span></div>
+        ${q.stimulus || ""}
+        <div style="margin:8px 0;font-weight:600">${q.question}</div>
+        ${optsHtml}
+        ${keyHtml}
+      </div>
+    `;
+  }).join("");
+
+  const styles = document.querySelector("style").innerHTML;
+  return `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>${pkg.subject} - ${pkg.name} (quixlab.id)</title><style>${styles} body{background:#fff;padding:24px;max-width:900px;margin:0 auto}</style></head><body>
+    <div style="border-bottom:2px solid #0284C7;padding-bottom:12px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div>
+        <h2 style="margin:0;color:#0F172A">${includeAnswers ? "Naskah Soal & Pembahasan" : "Naskah Soal Simulasi Pra-TKA SD/MI Kelas V"}</h2>
+        <div style="color:#475569;font-weight:600">${pkg.subject} &bull; ${pkg.name} &bull; ${pkg.questionCount} Soal &bull; ${pkg.duration} Menit</div>
+      </div>
+      <div style="font-weight:800;color:#7C3AED;font-size:1.1rem">quixlab.id</div>
+    </div>
+    ${!includeAnswers ? '<div style="border:1px solid #CBD5E1;border-radius:10px;padding:12px;margin-bottom:18px;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:0.9rem"><div>Nama Lengkap : ___________________________</div><div>NISN : ___________________________</div><div>Asal Sekolah : ___________________________</div><div>Tanggal : ___________________________</div></div>' : ''}
+    ${bodyItems}
+    <div style="text-align:center;color:#64748B;font-size:0.82rem;margin-top:20px">Dokumen resmi simulasi oleh quixlab.id</div>
+  </body></html>`;
+}
+
+function downloadFile(includeAnswers) {
+  if (!state.activePkg) return;
+  const html = buildDownloadHtml(includeAnswers);
+  const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const slug = `${state.activePkg.subject}_${state.activePkg.name}`.toLowerCase().replace(/\s+/g, "_");
+  a.href = url;
+  a.download = includeAnswers ? `soal_pembahasan_${slug}_quixlab.html` : `naskah_soal_${slug}_quixlab.html`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast(includeAnswers ? "Soal & Pembahasan berhasil diunduh!" : "Naskah Soal berhasil diunduh!");
+}
+
+// Event Wiring
+document.querySelectorAll(".font-btn").forEach((btn) => {
+  btn.addEventListener("click", () => setFontScale(Number(btn.dataset.scale)));
+});
+
+document.querySelectorAll(".subject-tab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    state.subject = tab.dataset.subject;
+    document.querySelectorAll(".subject-tab").forEach((t) => t.classList.toggle("active", t === tab));
+    renderPackages();
+  });
+});
+
+$("btnPrev").addEventListener("click", () => {
+  if (state.currentIdx > 0) {
+    state.currentIdx--;
+    renderQuestion();
+    renderNavGrid();
+  }
+});
+
+$("btnNext").addEventListener("click", () => {
+  if (state.currentIdx === state.activePkg.questions.length - 1) {
+    openSubmitModal();
+  } else {
+    state.currentIdx++;
+    renderQuestion();
+    renderNavGrid();
+  }
+});
+
+$("btnRagu").addEventListener("click", () => {
+  const q = state.activePkg.questions[state.currentIdx];
+  state.ragu[q.id] = !state.ragu[q.id];
+  renderQuestion();
+  renderNavGrid();
+});
+
+$("btnFinishSide").addEventListener("click", openSubmitModal);
+$("btnCancelSubmit").addEventListener("click", () => $("submitModal").classList.add("hidden"));
+$("btnConfirmSubmit").addEventListener("click", finishExam);
+$("openDrawerBtn").addEventListener("click", openDrawer);
+$("closeDrawerBtn").addEventListener("click", closeDrawer);
+$("drawerBackdrop").addEventListener("click", closeDrawer);
+$("btnCloseLock").addEventListener("click", () => $("lockModal").classList.add("hidden"));
+
+document.querySelectorAll(".filter-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    state.reviewFilter = btn.dataset.filter;
+    document.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
+    renderReviewList();
+  });
+});
+
+$("btnDlFull").addEventListener("click", () => downloadFile(true));
+$("btnDlOnly").addEventListener("click", () => downloadFile(false));
+$("btnPrint").addEventListener("click", () => window.print());
+$("btnRetry").addEventListener("click", () => { if (state.activePkg) startExam(state.activePkg); });
+$("btnBackHome").addEventListener("click", () => {
+  clearInterval(state.timerId);
+  switchView("home");
+});
+
+// Init
+loadSavedProfile();
+document.querySelectorAll(".subject-tab").forEach((t) => {
+  t.classList.toggle("active", t.dataset.subject === state.subject);
+});
+renderPackages();
+</script>
+</body>
+</html>
